@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall, a survival Minecraft server</title>
+<meta name="description" content="A friendly survival Minecraft server with land claims, player shops and weekend events. Ranks from $4.99, paid once.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Jersey+10&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#171c45; --dusk:#262e68; --ridge:#38428a;
+  --snow:#eef0ff; --haze:#b4baea; --flame:#ffb43a;
+  --display:"Jersey 10",ui-monospace,monospace;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--snow);font:17px/1.6 var(--body)}
+h1,h2,h3,.num{font-family:var(--display);font-weight:400;line-height:1}
+h2{font-size:clamp(2.6rem,6vw,4rem);margin-bottom:12px}
+h3{font-size:1.9rem;margin-bottom:6px}
+p{max-width:62ch}
+a{color:var(--snow)}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+section{padding:88px 0}
+.lede{color:var(--haze);margin-bottom:36px}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+
+/* blocky button: bevel like an in-game button */
+.btn{font:400 1.45rem/1 var(--display);padding:12px 20px 14px;border:0;cursor:pointer;
+  background:var(--flame);color:#2a1700;text-decoration:none;display:inline-block;
+  box-shadow:inset 0 -4px 0 #b96f0c,inset 0 3px 0 #ffd88c}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(2px)}
+.btn.alt{background:var(--ridge);color:var(--snow);box-shadow:inset 0 -4px 0 #1e255a,inset 0 3px 0 #5a66b8}
+
+header{position:absolute;inset:0 0 auto;z-index:2}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:8px}
+.logo{font:400 2rem var(--display);text-decoration:none}
+nav a{margin-left:22px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+
+.hero{position:relative;min-height:max(640px,92vh);display:flex;align-items:flex-start}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.hero .wrap{position:relative;padding-top:130px;text-align:center}
+h1{font-size:clamp(4.5rem,17vw,12rem);text-shadow:0 6px 0 #0d1030}
+.hero p{margin:6px auto 28px;font-size:1.2rem;max-width:40ch;text-shadow:0 2px 6px #0d1030}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.small{font-size:.95rem;color:var(--haze);margin-top:14px;min-height:1.6em}
+
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px}
+.features p{color:var(--haze)}
+.px{width:48px;height:48px;image-rendering:pixelated;margin-bottom:14px}
+
+#ranks{background:var(--dusk)}
+.picker{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.picker button{font:400 1.6rem/1.1 var(--display);background:var(--night);color:var(--c);border:3px solid transparent;padding:10px 4px;cursor:pointer}
+.picker button span{display:block;color:var(--snow);font-size:1.3rem}
+.picker button[aria-pressed=true]{border-color:var(--c);background:#0f1233}
+.stage{display:grid;grid-template-columns:260px 1fr;background:#0f1233}
+.stage canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;display:block}
+.tryon{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:16px;min-width:0}
+label{display:block;font-weight:700;margin-bottom:4px}
+input{font:inherit;width:100%;max-width:320px;padding:10px 12px;background:var(--night);color:var(--snow);border:2px solid var(--ridge)}
+.chat{background:#000a;padding:12px 14px;font-family:var(--body);overflow-wrap:anywhere}
+.chat b{color:var(--c)}
+.tryon .btn{align-self:flex-start}
+
+table{width:100%;border-collapse:collapse;margin-top:48px;table-layout:fixed}
+th,td{padding:12px 8px;border-bottom:2px solid var(--ridge);text-align:center}
+th:first-child{text-align:left;width:32%;font-weight:400}
+thead th{font:400 1.6rem var(--display);color:var(--c)}
+td.sel,thead th.sel{background:#0f1233}
+td.no{color:#7c84c4}
+
+.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);font:400 4rem/1 var(--display);color:var(--flame)}
+.steps p{color:var(--haze)}
+
+details{border-bottom:2px solid var(--ridge);max-width:760px}
+summary{cursor:pointer;padding:16px 0;font-weight:700}
+details p{padding-bottom:18px;color:var(--haze)}
+.rules{padding-left:20px;max-width:62ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+
+footer{background:#0f1233;padding:48px 0;color:var(--haze);font-size:.9rem}
+footer p+p{margin-top:12px}
+
+dialog{background:var(--dusk);color:var(--snow);border:3px solid var(--flame);padding:28px;margin:auto;max-width:min(440px,92vw)}
+dialog::backdrop{background:#080a1fcc}
+dialog p{margin:8px 0 20px}
+
+@media(max-width:720px){
+  section{padding:64px 0}
+  .two,.stage{grid-template-columns:1fr}
+  .stage canvas{max-width:260px;margin:auto}
+  .picker{grid-template-columns:1fr 1fr}
+  /* phones show only the selected rank's column */
+  table td:not(.sel),table thead th:not(.sel):not(:first-child){display:none}
+  th:first-child{width:62%}
+  nav a{margin:0 14px 0 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Lanternfall</a>
+    <nav><a href="#world">The server</a><a href="#ranks">Ranks</a><a href="#join">How to join</a><a href="#help">Rules and help</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Lanternfall</h1>
+    <p>Survival, SMP, Skyblock and Prison with neighbours worth having. Build a home, open a shop, and keep the lights on.</p>
+    <div class="actions">
+      <button class="btn" id="copy">Copy server address</button>
+      <a class="btn alt" href="#ranks">See ranks</a>
+    </div>
+    <p class="small" id="copied" role="status"></p>
+  </div>
+</div>
+
+<section id="world">
+  <div class="wrap features">
+    <div><canvas class="px" data-icon="claim" width="8" height="8"></canvas><h3>Your build stays yours</h3><p>Claim your land with a golden shovel. Nobody can break, take or burn anything inside it unless you add them.</p></div>
+    <div><canvas class="px" data-icon="shop" width="8" height="8"></canvas><h3>Players run the economy</h3><p>Hit a chest while holding an item and you have a shop. Prices are set by whoever is selling, in coins you earn by playing.</p></div>
+    <div><canvas class="px" data-icon="event" width="8" height="8"></canvas><h3>Something on every weekend</h3><p>Build contests, boss nights and boat races, announced in Discord. Everyone can enter, ranked or not.</p></div>
+  </div>
+</section>
+
+<section id="ranks">
+  <div class="wrap">
+    <h2>Ranks</h2>
+    <p class="lede">Pay once, keep it for good. Ranks change how you look and add some comforts. They never give you better gear or an edge in a fight.</p>
+
+    <div class="picker" id="picker"></div>
+    <div class="stage" id="stage">
+      <canvas id="avatar" width="64" height="64" aria-label="Preview of your character with the selected rank's light and particles" role="img"></canvas>
+      <div class="tryon">
+        <div><label for="name">Your Minecraft username</label><input id="name" maxlength="16" placeholder="Steve" autocomplete="off" spellcheck="false"></div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <button class="btn" id="buy"></button>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr id="thead"><th scope="col">What you get</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <p class="small">Prices are in US dollars. Already have a rank? Upgrading costs only the difference.</p>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <h2>How to join</h2>
+    <p class="lede">You need Minecraft: Java Edition.</p>
+    <ol class="steps">
+      <li><h3>Open multiplayer</h3><p>Start the game, choose Multiplayer, then Add Server.</p></li>
+      <li><h3>Paste the address</h3><p>Use <strong class="ip"></strong> as the server address and save it.</p></li>
+      <li><h3>Walk past spawn</h3><p>Join, type <strong>/rtp</strong> to land somewhere quiet, and claim your first plot.</p></li>
+    </ol>
+    <p style="margin-top:40px"><a class="btn alt" id="discord" href="#">Join our Discord</a></p>
+  </div>
+</section>
+
+<section id="help">
+  <div class="wrap two">
+    <div>
+      <h2>Rules</h2>
+      <ul class="rules">
+        <li>No griefing or stealing, claimed or not.</li>
+        <li>No hacked clients, x-ray or auto-clickers.</li>
+        <li>Keep chat kind. No slurs, harassment or spam.</li>
+        <li>PvP is fine in SMP and the arena. Don't camp spawn or new players.</li>
+        <li>Don't build lag machines.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Questions</h2>
+      <details><summary>Is it free to play?</summary><p>Yes. Everything in survival can be earned by playing. Ranks help pay for hosting.</p></details>
+      <details><summary>When does my rank arrive?</summary><p>Usually within a few minutes of payment. If you were online, rejoin once. Still missing after an hour? Open a ticket in Discord with your receipt.</p></details>
+      <details><summary>Can I buy a rank for a friend?</summary><p>Yes. Enter their username instead of yours at checkout.</p></details>
+      <details><summary>Can I get a refund?</summary><p>Open a ticket within 14 days if something went wrong. If you are under 18, ask a parent or guardian before buying.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Lanternfall, <span class="ip"></span></p>
+    <p>NOT AN OFFICIAL MINECRAFT SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+  </div>
+</footer>
+
+<dialog id="notice">
+  <h3>Checkout isn't open yet</h3>
+  <p>The store hasn't been connected, so nothing was charged.</p>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+
+<script>
+/* ===== EDIT THESE ===== */
+const SERVER_IP = "lanternfall.exaroton.me";
+const DISCORD_URL = "";   // e.g. https://discord.gg/yourcode
+const RANKS = [
+  // storeUrl: paste each rank's Tebex (or other store) package link
+  {name:"Wanderer",     price:"4.99",  color:"#ff9d4d", storeUrl:""},
+  {name:"Keeper",   price:"11.99", color:"#ffd54a", storeUrl:""},
+  {name:"Sentinel", price:"19.99", color:"#7be8a4", storeUrl:""},
+  {name:"Luminary",    price:"34.99", color:"#6fdcff", storeUrl:""}
+];
+// one value per rank, in order. true = included, false = not included
+const PERKS = [
+  ["Coloured name and chat tag", true,true,true,true],
+  ["Daily gear kit (/kit)", "Iron","Enchanted iron","Diamond","Netherite"],
+  ["Homes you can set (free players get 2)", "4","7","12","20"],
+  ["Wear any block as a hat", true,true,true,true],
+  ["Join when the server is full", false,true,true,true],
+  ["Nickname", false,true,true,true],
+  ["Particle trail", false,true,true,true],
+  ["Choose your name colour", false,true,true,true],
+  ["Choose your chat colour", false,false,true,true],
+  ["Cosmetic pet", false,false,true,true],
+  ["Fly in Skyblock", false,false,true,true],
+  ["Custom join message", false,false,true,true],
+  ["Gradient name colours", false,false,false,true],
+  ["Vote on the next weekend event", false,false,false,true]
+];
+/* ====================== */
+
+const $ = s => document.querySelector(s);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let current = 1;
+
+document.querySelectorAll(".ip").forEach(e => e.textContent = SERVER_IP);
+if (DISCORD_URL) $("#discord").href = DISCORD_URL; else $("#discord").hidden = true;
+
+$("#copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(SERVER_IP); $("#copied").textContent = "Copied " + SERVER_IP; }
+  catch { $("#copied").textContent = "Server address: " + SERVER_IP; }
+};
+
+RANKS.forEach((r,i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.style.setProperty("--c", r.color);
+  b.innerHTML = `${r.name}<span>$${r.price}</span>`;
+  b.onclick = () => select(i);
+  $("#picker").append(b);
+  $("#thead").insertAdjacentHTML("beforeend", `<th scope="col" style="--c:${r.color}">${r.name}</th>`);
+});
+$("#tbody").innerHTML = PERKS.map(([label,...v]) => `<tr><th scope="row">${label}</th>${v.map(x =>
+  x === false ? '<td class="no">No</td>' : `<td>${x === true ? "Yes" : x}</td>`).join("")}</tr>`).join("");
+
+function select(i){
+  current = i;
+  const r = RANKS[i];
+  [...$("#picker").children].forEach((b,j) => b.setAttribute("aria-pressed", i === j));
+  document.querySelectorAll("table tr").forEach(tr =>
+    [...tr.children].slice(1).forEach((c,j) => c.classList.toggle("sel", i === j)));
+  $("#stage").style.setProperty("--c", r.color);
+  $("#buy").textContent = `Buy ${r.name} for $${r.price}`;
+  chat(); if (still) avatar(0);
+}
+function chat(){
+  const r = RANKS[current], line = $("#chat");
+  const b = document.createElement("b");
+  b.textContent = `[${r.name}] ${$("#name").value.trim() || "Steve"}`;
+  line.replaceChildren(b, ": anyone want to trade some iron?");
+}
+$("#name").oninput = chat;
+$("#buy").onclick = () => RANKS[current].storeUrl ? location.href = RANKS[current].storeUrl : $("#notice").showModal();
+
+/* ---- pixel drawing ---- */
+function rect(g,x,y,w,h,c){ g.fillStyle = c; g.fillRect(x,y,w,h); }
+function glow(g,x,y,r,c){
+  const f = g.createRadialGradient(x,y,0,x,y,r);
+  f.addColorStop(0, c + "77"); f.addColorStop(1, c + "00");
+  g.fillStyle = f; g.fillRect(x-r,y-r,r*2,r*2);
+}
+
+function avatar(t){
+  const g = $("#avatar").getContext("2d"), r = RANKS[current];
+  rect(g,0,0,64,64,"#0f1233");
+  glow(g,32,36,18 + current*6 + Math.sin(t/500),r.color);
+  rect(g,0,54,64,3,"#4f8a4b"); rect(g,0,57,64,7,"#5d4332");
+  rect(g,26,16,12,12,"#c98e6a"); rect(g,26,16,12,4,"#4a2f1d");
+  rect(g,28,22,2,2,"#2b2f66"); rect(g,34,22,2,2,"#2b2f66");
+  rect(g,26,28,12,14,"#3aa0a8"); rect(g,22,28,4,13,"#c98e6a"); rect(g,38,28,4,13,"#c98e6a");
+  rect(g,26,42,6,12,"#3c479c"); rect(g,32,42,6,12,"#343e8a");
+  rect(g,20,7,24,3,r.color);                         // name tag
+  if (current > 0) for (let i=0;i<current*6;i++){    // particle trail
+    const p = (t/1800 + i*.137) % 1;
+    rect(g, 12 + (i*29)%40, Math.round(54 - p*40), 1, 1, r.color);
+  }
+  if (current > 1){                                  // pet
+    const y = 47 + (Math.sin(t/300) > 0 ? 0 : 1);
+    rect(g,46,y,8,7,r.color); rect(g,48,y+2,1,2,"#171c45"); rect(g,51,y+2,1,2,"#171c45");
+  }
+}
+
+const scene = $("#scene"), sg = scene.getContext("2d");
+function drawScene(t){
+  const W = Math.ceil(scene.clientWidth/6), H = Math.ceil(scene.clientHeight/6);
+  if (scene.width !== W || scene.height !== H){ scene.width = W; scene.height = H; }
+  const sky = sg.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,"#131740"); sky.addColorStop(.6,"#3a3f86"); sky.addColorStop(.85,"#a8618a"); sky.addColorStop(1,"#e89466");
+  sg.fillStyle = sky; sg.fillRect(0,0,W,H);
+  for (let i=0;i<70;i++) rect(sg,(i*97)%W,(i*53)%Math.floor(H*.5),1,1,"#c9cdfa");
+  const step = (x,base,amp,s) => Math.round(H*base + (Math.sin(x/s)+Math.sin(x/(s*.43)))*amp/3)*1;
+  for (let x=0;x<W;x+=4){                            // far ridge
+    const y = step(x,.76,14,19); rect(sg,x,y,4,H-y,"#353778");
+  }
+  const ground = x => Math.round(step(x,.86,9,27)/3)*3;
+  for (let x=0;x<W;x+=3){
+    const y = ground(x);
+    rect(sg,x,y,3,H-y,"#1d2147"); rect(sg,x,y,3,2,"#335c52");
+  }
+  [.08,.24,.7,.9].forEach((f,i) => {                 // cottages
+    const x = Math.floor(W*f/3)*3, y = ground(x);
+    rect(sg,x-6,y-9,13,10,"#4a3350");
+    for (let k=0;k<5;k++) rect(sg,x-8+k*2,y-11-k,17-k*4,1,"#241c3d");
+    glow(sg,x-1,y-4,12,"#ffb43a");
+    rect(sg,x-3,y-6,3,3,"#ffce6b"); rect(sg,x+3,y-5,2,6,"#2a1d33");
+  });
+  for (let i=0;i<14;i++){                            // sky lanterns
+    const p = (i*.618 + t/(60000 + i*2500)) % 1;
+    const side = i%2 ? .02 + (i*.031)%.22 : .76 + (i*.029)%.22; // keep clear of the headline
+    const x = Math.round(W*side + Math.sin(t/2000+i)*2), y = Math.round(H*(.92 - p*.8));
+    glow(sg,x+1,y+2,9,"#ffb43a");
+    rect(sg,x,y,3,4,"#ffb43a"); rect(sg,x+1,y+1,1,2,"#fff0c0");
+  }
+}
+
+const ICONS = {
+  claim:["........",".yyyyyy.",".y....y.",".y.gg.y.",".y.gg.y.",".y....y.",".yyyyyy.","........"],
+  shop: ["........",".bbbbbb.",".bbbbbb.",".kkyykk.",".bbyybb.",".bbbbbb.",".bbbbbb.","........"],
+  event:["...y....","...yy...",".yyyyyy.","..yyyy..","..yyyy..",".yy..yy.",".y....y.","........"]
+};
+const PAL = {y:"#ffb43a",g:"#7be8a4",b:"#a9714a",k:"#4a2f1d"};
+document.querySelectorAll("[data-icon]").forEach(c => ICONS[c.dataset.icon].forEach((row,y) =>
+  [...row].forEach((p,x) => PAL[p] && rect(c.getContext("2d"),x,y,1,1,PAL[p]))));
+
+select(current);
+if (still){ drawScene(0); avatar(0); addEventListener("resize",() => drawScene(0)); }
+else {
+  let last = 0;
+  (function loop(t=0){ if (!t || t-last > 66){ last = t; drawScene(t); avatar(t); } requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>

@@ -56,6 +56,7 @@ h1{font-size:clamp(4.5rem,17vw,12rem);text-shadow:0 6px 0 #0d1030}
 #ranks{background:var(--dusk)}
 .picker{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
 .picker button{font:400 1.6rem/1.1 var(--display);background:var(--night);color:var(--c);border:3px solid transparent;padding:10px 4px;cursor:pointer}
+.picker img{display:block;width:100%;height:auto;margin-bottom:8px}
 .picker button span{display:block;color:var(--snow);font-size:1.3rem}
 .picker button[aria-pressed=true]{border-color:var(--c);background:#0f1233}
 .stage{display:grid;grid-template-columns:260px 1fr;background:#0f1233}
@@ -253,7 +254,7 @@ $("#copy").onclick = async () => {
 RANKS.forEach((r,i) => {
   const b = document.createElement("button");
   b.type = "button"; b.style.setProperty("--c", r.color);
-  b.innerHTML = `${r.name}<span>$${r.price}</span>`;
+  b.innerHTML = `<img src="badges/${r.name.toLowerCase()}.jpg" alt="" width="480" height="480">${r.name}<span>$${r.price}</span>`;
   b.onclick = () => select(i);
   $("#picker").append(b);
   $("#thead").insertAdjacentHTML("beforeend", `<th scope="col" style="--c:${r.color}">${r.name}</th>`);

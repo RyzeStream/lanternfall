@@ -213,12 +213,14 @@ dialog p{margin:8px 0 20px}
 /* ===== EDIT THESE ===== */
 const SERVER_IP = "lanternfall.exaroton.me";
 const DISCORD_URL = "https://discord.gg/Hy7rjkbb2z";   // e.g. https://discord.gg/yourcode
+// change to true once Tebex has approved the store
+const STORE_OPEN = false;
 const RANKS = [
   // storeUrl: paste each rank's Tebex (or other store) package link
-  {name:"Wanderer",     price:"4.99",  color:"#ff9d4d", storeUrl:""},
-  {name:"Keeper",   price:"11.99", color:"#ffd54a", storeUrl:""},
-  {name:"Sentinel", price:"19.99", color:"#7be8a4", storeUrl:""},
-  {name:"Luminary",    price:"34.99", color:"#6fdcff", storeUrl:""}
+  {name:"Wanderer",     price:"4.99",  color:"#ff9d4d", storeUrl:"https://lanternfall-store.tebex.store/package/7864011"},
+  {name:"Keeper",   price:"11.99", color:"#ffd54a", storeUrl:"https://lanternfall-store.tebex.store/package/7864012"},
+  {name:"Sentinel", price:"19.99", color:"#7be8a4", storeUrl:"https://lanternfall-store.tebex.store/package/7864014"},
+  {name:"Luminary",    price:"34.99", color:"#6fdcff", storeUrl:"https://lanternfall-store.tebex.store/package/7864016"}
 ];
 // one value per rank, in order. true = included, false = not included
 const PERKS = [
@@ -279,7 +281,7 @@ function chat(){
   line.replaceChildren(b, ": anyone want to trade some iron?");
 }
 $("#name").oninput = chat;
-$("#buy").onclick = () => RANKS[current].storeUrl ? location.href = RANKS[current].storeUrl : $("#notice").showModal();
+$("#buy").onclick = () => STORE_OPEN ? location.href = RANKS[current].storeUrl : $("#notice").showModal();
 
 /* ---- pixel drawing ---- */
 function rect(g,x,y,w,h,c){ g.fillStyle = c; g.fillRect(x,y,w,h); }
